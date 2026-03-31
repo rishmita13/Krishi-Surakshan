@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-farmer",
+      "description": "Happy farmer in a green field",
+      "imageUrl": "https://picsum.photos/seed/farmer1/1200/800",
+      "imageHint": "farmer field"
+    },
+    {
+      "id": "crop-scan-example",
+      "description": "Healthy tomato plant leaf",
+      "imageUrl": "https://picsum.photos/seed/tomato/600/400",
+      "imageHint": "tomato leaf"
+    },
+    {
+      "id": "community-post-1",
+      "description": "Farmer showing a pest problem",
+      "imageUrl": "https://picsum.photos/seed/pest/600/400",
+      "imageHint": "crop pest"
+    }
+  ]
+}

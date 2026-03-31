@@ -1,0 +1,139 @@
+
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about the farmer and their application preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "hi", "bn"] },
+        "notifications": {
+          "type": "object",
+          "properties": {
+            "weather": { "type": "boolean" },
+            "disease": { "type": "boolean" },
+            "community": { "type": "boolean" },
+            "schemes": { "type": "boolean" }
+          }
+        },
+        "appearance": { "type": "string", "enum": ["light", "dark"] },
+        "status": { "type": "string", "enum": ["active", "deleted"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone"]
+    },
+    "DiseaseReport": {
+      "title": "Disease Report",
+      "description": "A record of an AI-powered crop disease detection scan including health scores and scientific names.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string" },
+        "userId": { "type": "string" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "crop": { "type": "string" },
+        "scientificName": { "type": "string" },
+        "cropType": { "type": "string" },
+        "problem": { "type": "string" },
+        "healthScore": { "type": "number" },
+        "healthLabel": { "type": "string" },
+        "healthDescription": { "type": "string" },
+        "confidence": { "type": "string" },
+        "recommendations": { "type": "array", "items": { "type": "string" } },
+        "possibleReasons": { "type": "array", "items": { "type": "string" } },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" }
+      },
+      "required": ["reportId", "imageUrl", "crop", "confidence", "date"]
+    },
+    "PestReport": {
+      "title": "Pest Report",
+      "description": "A record of an AI-powered pest detection scan (Aphids, Whiteflies, etc.).",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string" },
+        "userId": { "type": "string" },
+        "crop": { "type": "string" },
+        "pestName": { "type": "string" },
+        "damageLevel": { "type": "string", "enum": ["Low", "Moderate", "High"] },
+        "confidence": { "type": "string" },
+        "treatment": { "type": "string" },
+        "prevention": { "type": "string" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "location": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "crop", "pestName", "damageLevel", "confidence", "imageUrl", "date"]
+    },
+    "AdvisorQuery": {
+      "title": "Advisor Query",
+      "description": "A record of a question asked to the AI Smart Advisor including land-size and budget details.",
+      "type": "object",
+      "properties": {
+        "queryId": { "type": "string" },
+        "userId": { "type": "string" },
+        "crop": { "type": "string" },
+        "location": { "type": "string" },
+        "season": { "type": "string" },
+        "landSize": { "type": "number" },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "N": { "type": "number" },
+            "P": { "type": "number" },
+            "K": { "type": "number" },
+            "ph": { "type": "number" }
+          }
+        },
+        "question": { "type": "string" },
+        "response": { "type": "object" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "crop", "question", "response", "date"]
+    },
+    "GovernmentScheme": {
+      "title": "Government Scheme",
+      "description": "Real Indian agricultural government programs (PM-Kisan, Fasal Bima, etc.).",
+      "type": "object",
+      "properties": {
+        "schemeId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "benefits": { "type": "string" },
+        "eligibility": { "type": "string" },
+        "applyLink": { "type": "string", "format": "uri" },
+        "region": { "type": "string" },
+        "category": { "type": "string", "enum": ["Insurance", "Subsidy", "Loan", "Direct Benefit"] }
+      },
+      "required": ["name", "description", "benefits", "applyLink"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "phone"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Farmer profile and settings."
+    },
+    "/diseaseReports/{reportId}": {
+      "schema": "DiseaseReport",
+      "description": "Collection of PlantVillage-based crop disease reports."
+    },
+    "/pestReports/{reportId}": {
+      "schema": "PestReport",
+      "description": "Collection of pest detection reports."
+    },
+    "/advisorQueries/{queryId}": {
+      "schema": "AdvisorQuery",
+      "description": "Log of advisor queries and AI responses with land size details."
+    },
+    "/governmentSchemes/{schemeId}": {
+      "schema": "GovernmentScheme",
+      "description": "Real government agricultural programs."
+    }
+  }
+}

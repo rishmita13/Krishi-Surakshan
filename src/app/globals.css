@@ -1,0 +1,78 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 142 20% 98%;
+    --foreground: 144 33% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 144 33% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 144 33% 10%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 60% 96%;
+    --secondary-foreground: 142 76% 20%;
+    --muted: 142 20% 92%;
+    --muted-foreground: 142 10% 40%;
+    --accent: 88 56% 51%;
+    --accent-foreground: 144 33% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 142 20% 90%;
+    --input: 142 20% 90%;
+    --ring: 142 76% 36%;
+    --radius: 1.5rem;
+  }
+
+  .dark {
+    --background: 144 33% 4%;
+    --foreground: 0 0% 98%;
+    --card: 144 33% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 144 33% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 144 33% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 144 33% 12%;
+    --muted-foreground: 144 10% 65%;
+    --accent: 88 56% 40%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 144 33% 15%;
+    --input: 144 33% 15%;
+    --ring: 142 76% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline font-bold;
+  }
+}
+
+.big-button-shadow {
+  box-shadow: 0 10px 15px -3px rgba(22, 163, 74, 0.2), 0 4px 6px -2px rgba(22, 163, 74, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(22, 163, 74, 0.1);
+}
+
+.dark .glass-card {
+  background: rgba(10, 20, 10, 0.8);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+}
